@@ -1,0 +1,1 @@
+"""Core SpeakMate AI modules."""

@@ -1,0 +1,1 @@
+"""SpeakMate AI backend package."""
