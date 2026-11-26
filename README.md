@@ -11,26 +11,37 @@ SpeakMate AI generates personalized English reading passages, records your voice
 - `backend/modules/speech_evaluator.py`: Module 2 – Whisper transcription, word comparison, Librosa metrics
 - `backend/modules/feedback_generator.py`: Module 3 – Cohere personalized coaching feedback
 - `backend/main.py`: FastAPI central backend
-- `frontend/app.py`: Streamlit user interface
+- `frontend/app.py`: Streamlit user interface (supports FastAPI mode locally or standalone mode on Streamlit Cloud)
+- `packages.txt`: System audio packages for Streamlit Community Cloud (`ffmpeg`, `libsndfile1`)
 - `tests/`: Automated unit and API integration tests
 
-## Setup
+## Running Locally (FastAPI + Streamlit)
 
 1. Add your Cohere API key to `.env`:
    ```env
    COHERE_API_KEY=your_actual_api_key_here
    ```
-
-## Running the App
-
-1. Start the FastAPI backend (Terminal 1):
+2. Start the FastAPI backend (Terminal 1):
    ```powershell
    .\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload
    ```
-2. Start the Streamlit frontend (Terminal 2):
+3. Start the Streamlit frontend (Terminal 2):
    ```powershell
    .\.venv\Scripts\python.exe -m streamlit run frontend/app.py
    ```
+
+## Deploying to Streamlit Community Cloud
+
+`frontend/app.py` automatically runs in standalone mode when no FastAPI server is reachable, and reads secrets from Streamlit Community Cloud (`st.secrets`).
+
+1. Push this repository to GitHub.
+2. In [share.streamlit.io](https://share.streamlit.io/), create an app pointing to `frontend/app.py`.
+3. Add your secrets in **App settings → Secrets**:
+   ```toml
+   COHERE_API_KEY = "your_actual_cohere_api_key"
+   WHISPER_MODEL = "tiny"
+   ```
+   *(Using `tiny` is recommended on Streamlit Cloud's free tier to fit comfortably within memory limits.)*
 
 ## Running Tests
 
